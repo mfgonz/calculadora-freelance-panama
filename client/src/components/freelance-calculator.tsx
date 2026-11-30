@@ -142,7 +142,10 @@ export default function FreelanceCalculator() {
     csvContent += `Tarifa por Hora Recomendada,${formatCurrency(results.hourlyRate)}\n`;
     csvContent += `Ingreso Bruto Anual,${formatCurrency(results.grossAnnualIncome)}\n`;
     csvContent += `Gastos Anuales,${formatCurrency(results.annualExpenses)}\n`;
-    csvContent += `Impuestos Estimados,${formatCurrency(results.annualTaxes)}\n`;
+    csvContent += `ISR Anual,${formatCurrency(results.annualIncomeTax)}\n`;
+    csvContent += `CSS Anual (${inputs.socialSecurity}%),${formatCurrency(results.annualSocialSecurity)}\n`;
+    csvContent += `Seguro Educativo Anual (${inputs.educationInsurance}%),${formatCurrency(results.annualEducationInsurance)}\n`;
+    csvContent += `Total Impuestos y Deducciones,${formatCurrency(results.annualTaxes)}\n`;
     csvContent += `Ingreso Neto Anual,${formatCurrency(results.netAnnualIncome)}\n`;
     csvContent += `Horas Facturables por Año,${formatNumber(results.billableHours)}\n`;
 
@@ -499,10 +502,20 @@ export default function FreelanceCalculator() {
                   </span>
                 </div>
                 {includeDeductions && (
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Impuestos y deducciones</span>
-                    <span className="font-medium text-red-600">-{formatCurrency(results.annualTaxes)}</span>
-                  </div>
+                  <>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">ISR</span>
+                      <span className="font-medium text-red-600">-{formatCurrency(results.annualIncomeTax)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">CSS ({inputs.socialSecurity}%)</span>
+                      <span className="font-medium text-red-600">-{formatCurrency(results.annualSocialSecurity)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Seguro Educativo ({inputs.educationInsurance}%)</span>
+                      <span className="font-medium text-red-600">-{formatCurrency(results.annualEducationInsurance)}</span>
+                    </div>
+                  </>
                 )}
                 {includeDeductions && (results.taxSavingsFromExpenses || 0) > 0 && (
                   <div className="flex justify-between text-xs">

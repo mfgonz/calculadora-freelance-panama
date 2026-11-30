@@ -19,6 +19,9 @@ export interface FreelanceCalculationResults {
   grossAnnualIncome: number;
   annualExpenses: number;
   annualTaxes: number;
+  annualIncomeTax: number;
+  annualSocialSecurity: number;
+  annualEducationInsurance: number;
   netAnnualIncome: number;
   billableHours: number;
   taxableIncome: number;
@@ -86,8 +89,9 @@ export function calculateFreelanceRate(inputs: FreelanceCalculationInputs): Free
     }
   };
 
-  // Helper function to calculate total taxes for a given taxable income
-  const calculateTotalTaxes = (taxableIncome: number): number => {
+  // Helper function to calculate each tax/deduction for a given ANNUAL taxable income.
+  // For independents everything is computed directly on the annual amount (no division by 12).
+  const calculateTaxBreakdown = (taxableIncome: number) => {
     // Use the user-configured income tax rate if it's different from progressive rates
     // If incomeTax is 15 or 25, use progressive calculation
     // Otherwise, use the flat rate specified by the user
@@ -105,8 +109,16 @@ export function calculateFreelanceRate(inputs: FreelanceCalculationInputs): Free
     
     const cssAmount = taxableIncome * (socialSecurity / 100);
     const educationAmount = taxableIncome * (educationInsurance / 100);
-    return incomeTaxAmount + cssAmount + educationAmount;
+    return {
+      incomeTaxAmount,
+      cssAmount,
+      educationAmount,
+      total: incomeTaxAmount + cssAmount + educationAmount
+    };
   };
+
+  const calculateTotalTaxes = (taxableIncome: number): number =>
+    calculateTaxBreakdown(taxableIncome).total;
 
   // Step 3: Work backwards from desired net income using iterative approach
   // We need to find grossAnnualIncome such that:
@@ -150,7 +162,8 @@ export function calculateFreelanceRate(inputs: FreelanceCalculationInputs): Free
 
   // Step 4: Calculate final values
   const finalTaxableIncome = grossAnnualIncome - annualExpenses;
-  const annualTaxes = calculateTotalTaxes(finalTaxableIncome);
+  const finalBreakdown = calculateTaxBreakdown(finalTaxableIncome);
+  const annualTaxes = finalBreakdown.total;
   const actualNetIncome = grossAnnualIncome - annualExpenses - annualTaxes;
   
   // Ensure the net income matches exactly the desired amount (round to nearest cent)
@@ -168,6 +181,9 @@ export function calculateFreelanceRate(inputs: FreelanceCalculationInputs): Free
     grossAnnualIncome,
     annualExpenses,
     annualTaxes,
+    annualIncomeTax: finalBreakdown.incomeTaxAmount,
+    annualSocialSecurity: finalBreakdown.cssAmount,
+    annualEducationInsurance: finalBreakdown.educationAmount,
     netAnnualIncome: adjustedNetIncome,
     billableHours,
     taxableIncome: finalTaxableIncome,
