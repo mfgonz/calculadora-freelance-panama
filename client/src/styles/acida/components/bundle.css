@@ -1,0 +1,89 @@
+/* ÁCIDA — component styles. Values come from tokens.css. */
+.ac-label{font-family:var(--font-mono);font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+
+/* Logo: the real mark as a mask, painted with a token */
+.ac-logo{display:inline-block;height:40px;aspect-ratio:1426/474;background:var(--logo-color,var(--ink));-webkit-mask:var(--logo-src) center/contain no-repeat;mask:var(--logo-src) center/contain no-repeat;vertical-align:baseline}
+.ac-logo--accent{--logo-color:var(--accent)}
+.ac-logo--inline{height:1.15em;margin:0 .12em;vertical-align:-.28em}
+
+/* Tag */
+.ac-tag{display:inline-flex;align-items:center;gap:var(--space-1);font-family:var(--font-mono);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:12px;line-height:15px;padding:3px 8px;border:var(--stroke-hairline) solid var(--line);border-radius:var(--radius-s);color:var(--ink);background:transparent;white-space:nowrap}
+.ac-tag--filled{background:var(--highlight);border-color:var(--highlight);color:var(--on-highlight)}
+.ac-tag--lg{font-size:20px;line-height:24px;padding:6px 12px}
+.ac-tag--sm{font-size:10px;line-height:13px;padding:1px 6px}
+
+/* Bracket: [ CASA PRODUCTORA ] */
+.ac-bracket{position:relative;display:inline-block;font-family:var(--font-mono);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:12px;line-height:15px;color:var(--ink);padding:6px 14px}
+.ac-bracket::before,.ac-bracket::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:var(--stroke-hairline) solid var(--line)}
+.ac-bracket::before{left:0;border-right:0}
+.ac-bracket::after{right:0;border-left:0}
+.ac-bracket--lg{font-size:20px;line-height:24px;padding:8px 20px}
+.ac-bracket--lg::before,.ac-bracket--lg::after{width:10px}
+
+/* Encuadre: viewfinder corner marks */
+.ac-frame{--c:16px;--fc:var(--line);position:relative;display:inline-block;padding:var(--space-4);color:var(--ink);
+background:
+ linear-gradient(var(--fc),var(--fc)) left top/var(--c) var(--stroke-hairline) no-repeat,
+ linear-gradient(var(--fc),var(--fc)) left top/var(--stroke-hairline) var(--c) no-repeat,
+ linear-gradient(var(--fc),var(--fc)) right top/var(--c) var(--stroke-hairline) no-repeat,
+ linear-gradient(var(--fc),var(--fc)) right top/var(--stroke-hairline) var(--c) no-repeat,
+ linear-gradient(var(--fc),var(--fc)) left bottom/var(--c) var(--stroke-hairline) no-repeat,
+ linear-gradient(var(--fc),var(--fc)) left bottom/var(--stroke-hairline) var(--c) no-repeat,
+ linear-gradient(var(--fc),var(--fc)) right bottom/var(--c) var(--stroke-hairline) no-repeat,
+ linear-gradient(var(--fc),var(--fc)) right bottom/var(--stroke-hairline) var(--c) no-repeat}
+.ac-frame > img{display:block;max-width:100%}
+
+/* Nota: numbered index square */
+.ac-note{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;box-sizing:border-box;font-family:var(--font-mono);font-weight:500;font-size:12px;line-height:1;border-radius:var(--radius-s);border:var(--stroke-hairline) solid var(--line);color:var(--ink)}
+.ac-note--filled{background:var(--highlight);border-color:var(--highlight);color:var(--on-highlight)}
+.ac-note--solid{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.ac-note--sup{vertical-align:super;font-size:11px;height:18px;min-width:18px;margin-left:4px}
+.ac-note--sm{min-width:15px;height:15px;font-size:9px;padding:0 2px;border-radius:3px}
+.ac-note--s1,.ac-note--s2,.ac-note--s3,.ac-note--s4,.ac-note--s5,.ac-note--s6{border-color:transparent;color:var(--tinta)}
+.ac-note--s1{background:var(--serie-1)} .ac-note--s2{background:var(--serie-2);color:var(--limon)} .ac-note--s3{background:var(--serie-3)}
+.ac-note--s4{background:var(--serie-4)} .ac-note--s5{background:var(--serie-5)} .ac-note--s6{background:var(--serie-6);color:var(--hueso)}
+[data-theme="limon"] .ac-note--s1,[data-theme="oliva"] .ac-note--s2,[data-theme="rosa"] .ac-note--s3,[data-theme="agua"] .ac-note--s4,[data-theme="naranja"] .ac-note--s5,[data-theme="azul"] .ac-note--s6{border-color:var(--line)}
+
+/* IconBox: misceláneas from the digital camera interface */
+.ac-iconbox{position:relative;display:inline-block;width:88px;height:62px;box-sizing:border-box;border:var(--stroke-hairline) solid var(--line);border-radius:var(--radius-s);color:var(--ink);vertical-align:middle}
+.ac-iconbox--circle::after{content:"";position:absolute;left:50%;top:50%;width:45%;height:auto;aspect-ratio:1;max-height:64%;transform:translate(-50%,-50%);border:var(--stroke-hairline) solid var(--line);border-radius:var(--radius-full);box-sizing:border-box}
+.ac-iconbox--mark{width:62px;background:var(--mark);border-color:var(--mark)}
+.ac-iconbox--plus::after{content:"";position:absolute;left:50%;top:50%;width:52%;height:52%;transform:translate(-50%,-50%);
+ background:linear-gradient(var(--on-mark),var(--on-mark)) center/100% var(--stroke-hairline) no-repeat,linear-gradient(var(--on-mark),var(--on-mark)) center/var(--stroke-hairline) 100% no-repeat}
+.ac-iconbox--plus:not(.ac-iconbox--mark)::after{background:linear-gradient(var(--line),var(--line)) center/100% var(--stroke-hairline) no-repeat,linear-gradient(var(--line),var(--line)) center/var(--stroke-hairline) 100% no-repeat}
+.ac-iconbox--xs{width:17px;height:12px;border-radius:3px}
+.ac-iconbox--xs.ac-iconbox--circle::after{width:6px;max-height:none}
+
+/* Bullet */
+.ac-bullet{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:start;font-family:var(--font-mono);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:12px;line-height:15px;color:var(--ink);max-width:28ch}
+.ac-bullet::before{content:"";width:13px;height:13px;margin-top:1px;box-sizing:border-box;border:var(--stroke-hairline) solid var(--line);border-radius:3px;
+ background:linear-gradient(var(--line),var(--line)) center/7px var(--stroke-hairline) no-repeat,linear-gradient(var(--line),var(--line)) center/var(--stroke-hairline) 7px no-repeat}
+.ac-bullet--solid::before{background:var(--ink);border-color:var(--ink)}
+.ac-bullet--hang{display:block;text-indent:23px;position:relative}
+.ac-bullet--hang::before{position:absolute;left:0;top:0;margin:1px 0 0}
+
+/* Rule */
+.ac-rule{border:0;border-top:var(--stroke-hairline) solid var(--line);margin:0}
+
+/* Encabezado: section header of every page */
+.ac-header{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:12px;line-height:15px;color:var(--ink)}
+.ac-header > span{display:inline-flex;align-items:center;gap:10px}
+.ac-page{font-family:var(--font-mono);font-size:12px;color:var(--ink);text-align:right}
+
+/* Índice */
+.ac-index{list-style:none;margin:0;padding:0;font-family:var(--font-sans);color:var(--ink)}
+.ac-index li{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;padding:6px 0;border-bottom:var(--stroke-hairline) solid var(--line);font-size:22px;line-height:28px}
+.ac-index li:last-child{border-bottom:0}
+
+/* Pieza: the editorial card */
+.ac-pieza{position:relative;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);font-family:var(--font-sans);aspect-ratio:4/5;width:100%;box-sizing:border-box}
+.ac-pieza__head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:24px 24px 0}
+.ac-pieza__title{margin:0;font-size:34px;line-height:.98;letter-spacing:-.02em;font-weight:400}
+.ac-pieza__rule{margin-top:24px}
+.ac-pieza__body{display:grid;grid-template-columns:1fr 1.7fr;gap:14px;padding:18px 24px}
+.ac-pieza__body p{margin:0;font-size:13px;line-height:17px}
+.ac-pieza__foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;padding:16px 24px 22px}
+.ac-pieza__foot .ac-logo{height:22px}
+.ac-pieza__mail{font-family:var(--font-mono);font-weight:500;font-size:9px;letter-spacing:.06em;text-transform:uppercase}
+
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}

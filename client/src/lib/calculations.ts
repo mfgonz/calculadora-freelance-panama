@@ -286,8 +286,8 @@ export function calculateEstimatedGrossSalary(inputs: EstimationCalculationInput
 
     const difference = targetNetSalary - testResults.netSalary;
 
-    // If we're close enough (within $1), we're done
-    if (Math.abs(difference) < 1) {
+    // If we're close enough (within half a cent), we're done
+    if (Math.abs(difference) < 0.005) {
       return {
         ...testResults,
         estimatedGrossSalary

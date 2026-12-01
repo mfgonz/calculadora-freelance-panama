@@ -1,0 +1,133 @@
+/* ÁCIDA — generated from tokens.json */
+:root, [data-theme="hueso"] {
+  --oliva: #403f0e;
+  --limon: #f5efa7;
+  --azul: #4e628d;
+  --agua: #aed2d3;
+  --naranja: #dd7130;
+  --rosa: #eac5e6;
+  --tinta: #2b2b27;
+  --arena: #ebe9d8;
+  --hueso: #f7f7ef;
+  --surface: var(--hueso);
+  --ink: var(--tinta);
+  --line: var(--tinta);
+  --accent: var(--oliva);
+  --highlight: var(--agua);
+  --on-highlight: var(--tinta);
+  --mark: var(--rosa);
+  --on-mark: var(--tinta);
+  --focus-ring: var(--azul);
+  --serie-1: var(--limon);
+  --serie-2: var(--oliva);
+  --serie-3: var(--rosa);
+  --serie-4: var(--agua);
+  --serie-5: var(--naranja);
+  --serie-6: var(--azul);
+}
+[data-theme="rosa"] {
+  --surface: var(--rosa);
+  --ink: var(--tinta);
+  --line: var(--tinta);
+  --accent: var(--arena);
+  --highlight: var(--limon);
+  --on-highlight: var(--tinta);
+  --mark: var(--limon);
+  --focus-ring: var(--oliva);
+}
+[data-theme="limon"] {
+  --surface: var(--limon);
+  --ink: var(--tinta);
+  --line: var(--tinta);
+  --accent: var(--azul);
+  --highlight: var(--agua);
+  --on-highlight: var(--tinta);
+  --mark: var(--rosa);
+  --focus-ring: var(--azul);
+}
+[data-theme="agua"] {
+  --surface: var(--agua);
+  --ink: var(--tinta);
+  --line: var(--tinta);
+  --accent: var(--oliva);
+  --highlight: var(--limon);
+  --on-highlight: var(--tinta);
+  --mark: var(--rosa);
+  --focus-ring: var(--oliva);
+}
+[data-theme="oliva"] {
+  --surface: var(--oliva);
+  --ink: var(--limon);
+  --line: var(--limon);
+  --accent: var(--limon);
+  --highlight: var(--limon);
+  --on-highlight: var(--oliva);
+  --mark: var(--rosa);
+  --focus-ring: var(--rosa);
+}
+[data-theme="naranja"] {
+  --surface: var(--naranja);
+  --ink: var(--tinta);
+  --line: var(--tinta);
+  --accent: var(--rosa);
+  --highlight: var(--hueso);
+  --on-highlight: var(--tinta);
+  --mark: var(--rosa);
+  --focus-ring: var(--tinta);
+}
+[data-theme="azul"] {
+  --surface: var(--azul);
+  --ink: var(--hueso);
+  --line: var(--hueso);
+  --accent: var(--naranja);
+  --highlight: var(--limon);
+  --on-highlight: var(--tinta);
+  --mark: var(--rosa);
+  --focus-ring: var(--limon);
+}
+[data-theme="tinta"] {
+  --surface: var(--tinta);
+  --ink: var(--arena);
+  --line: var(--arena);
+  --accent: var(--arena);
+  --highlight: var(--agua);
+  --on-highlight: var(--tinta);
+  --mark: var(--rosa);
+  --focus-ring: var(--limon);
+}
+:root {
+  --space-1: 6px;
+  --space-2: 12px;
+  --space-3: 18px;
+  --space-4: 36px;
+  --space-5: 72px;
+  --column-6: 141px;
+  --column-12: 131.5px;
+  --zone: 300px;
+  --radius-0: 0px;
+  --radius-s: 4px;
+  --radius-full: 9999px;
+  --stroke-hairline: 1px;
+  --stroke-guide: 2px;
+  --font-sans: "Apfel Grotezk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --font-brukt: "Apfel Grotezk Brukt", "Apfel Grotezk", sans-serif;
+}
+.display { font-family: var(--font-sans); font-size: 96px; line-height: 0.95; font-weight: 400; letter-spacing: -0.02em; }
+.title { font-family: var(--font-sans); font-size: 56px; line-height: 60px; font-weight: 400; letter-spacing: -0.01em; }
+.statement { font-family: var(--font-sans); font-size: 32px; line-height: 38px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 18px; line-height: 25px; font-weight: 400; }
+.small { font-family: var(--font-sans); font-size: 13px; line-height: 17px; font-weight: 400; }
+.label-lg { font-family: var(--font-mono); font-size: 20px; line-height: 24px; font-weight: 500; letter-spacing: 0.08em; }
+.label { font-family: var(--font-mono); font-size: 12px; line-height: 15px; font-weight: 500; letter-spacing: 0.08em; }
+.micro { font-family: var(--font-mono); font-size: 10px; line-height: 13px; font-weight: 500; letter-spacing: 0.06em; }
+.brukt { font-family: var(--font-brukt); font-size: 64px; line-height: 1; font-weight: 400; }
+@font-face { font-family: "Apfel Grotezk"; src: url("fonts/ApfelGrotezk-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Apfel Grotezk"; src: url("fonts/ApfelGrotezk-Mittel.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Apfel Grotezk"; src: url("fonts/ApfelGrotezk-Fett.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Apfel Grotezk"; src: url("fonts/ApfelGrotezk-Satt.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Apfel Grotezk Brukt"; src: url("fonts/ApfelGrotezk-Brukt.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Light.ttf") format("truetype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }

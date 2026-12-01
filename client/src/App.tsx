@@ -1,28 +1,38 @@
-import { Switch, Route } from "wouter";
-import { queryClient } from "./lib/queryClient";
-import { QueryClientProvider } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { Switch, Route, Redirect, useLocation } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import HomePage from "@/pages/home";
+import TarifaPage from "@/pages/tarifa";
+import SalarioPage from "@/pages/salario";
 import NotFound from "@/pages/not-found";
-import Calculator from "@/pages/calculator";
 
-function Router() {
-  return (
-    <Switch>
-      <Route path="/" component={Calculator} />
-      <Route component={NotFound} />
-    </Switch>
-  );
+/** Cada pantalla empieza arriba, como en una app. */
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
+  return null;
 }
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <>
+      <Toaster />
+      <ScrollToTop />
+      <Switch>
+        <Route path="/" component={HomePage} />
+        <Route path="/tarifa">
+          <Redirect to="/tarifa/1" />
+        </Route>
+        <Route path="/tarifa/:paso" component={TarifaPage} />
+        <Route path="/salario">
+          <Redirect to="/salario/1" />
+        </Route>
+        <Route path="/salario/:paso" component={SalarioPage} />
+        <Route component={NotFound} />
+      </Switch>
+    </>
   );
 }
 
