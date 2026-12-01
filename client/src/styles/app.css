@@ -212,7 +212,12 @@ body {
 .home__credits { margin: 16px 0 0; font-size: 13px; line-height: 17px; max-width: 60ch; }
 .home__donate { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .home__donate .ac-label { font-size: 11px; margin-right: 4px; }
-.home__donate .ac-tag { min-height: 44px; box-sizing: border-box; padding: 0 12px; text-decoration: none; }
+.donate-link {
+  display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: var(--radius-s);
+}
+.donate-link img { display: block; width: auto; }
+.donate-link:hover { background: var(--arena); }
 
 /* ── Salario ─────────────────────────────── */
 
@@ -368,3 +373,4 @@ body {
   .wizard-grid .screen__title,
   .wizard-grid .ahorro-head { margin-top: 0; }
 }
+.home__credits a { text-decoration: underline; text-underline-offset: 3px; }

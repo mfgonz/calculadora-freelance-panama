@@ -2,6 +2,8 @@ import { Link } from "wouter";
 import { ClockIcon, Icon } from "@/components/acida/icons";
 import trazoAve from "@/assets/trazo-ave.png";
 import logo from "@/assets/logo-acida.png";
+import yappyLogo from "@/assets/yappy-negro.png";
+import bmcLogo from "@/assets/buymeacoffee-negro.png";
 
 export default function HomePage() {
   return (
@@ -77,15 +79,15 @@ export default function HomePage() {
           <p className="home__donate">
             <span className="ac-label">Apoya la herramienta</span>
             <a
-              className="ac-tag"
+              className="donate-link"
               href="https://link.yappy.com.pa/stc/y%2F4nv4rqJ5hLwKoMH1eNqBSk16Vdr9BZvaim7nGhYrA%3D"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Yappy
+              <img src={yappyLogo} alt="Donar con Yappy" style={{ height: 22 }} />
             </a>
-            <a className="ac-tag" href="https://www.buymeacoffee.com/mfgonz" target="_blank" rel="noopener noreferrer">
-              Buy me a coffee
+            <a className="donate-link" href="https://www.buymeacoffee.com/mfgonz" target="_blank" rel="noopener noreferrer">
+              <img src={bmcLogo} alt="Buy me a coffee" style={{ height: 28 }} />
             </a>
           </p>
         </footer>
