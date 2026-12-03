@@ -192,8 +192,8 @@ body {
 .home__header { height: 44px; }
 .home__title { margin: 40px 0 0; font-size: 52px; line-height: 0.95; letter-spacing: -0.02em; font-weight: 400; }
 .home__art {
-  display: block; width: 100%; height: 150px; object-fit: cover; object-position: 50% 52%;
-  margin: 20px 0 8px; mix-blend-mode: multiply;
+  display: block; width: 100%; height: 180px; object-fit: contain; object-position: left center;
+  margin: 16px 0 8px;
 }
 .home__choices { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
 .choice {
@@ -347,7 +347,7 @@ body {
   .home__hero { flex: 999 1 520px; min-width: 0; }
   .home__title { margin: 0; font-size: clamp(52px, 8vw, 120px); line-height: 0.92; letter-spacing: -0.03em; }
   .home__art {
-    max-width: 720px; height: auto; aspect-ratio: 16 / 6; object-position: 50% 55%; margin: 24px 0 0;
+    max-width: 720px; height: clamp(240px, 26vw, 360px); margin: 24px 0 0;
   }
   .home__choices { flex: 1 1 380px; gap: 14px; margin-top: 0; min-width: 0; }
   .choice { flex-direction: column; align-items: stretch; gap: 28px; padding: 28px; min-height: 220px; }

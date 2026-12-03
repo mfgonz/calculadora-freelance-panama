@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { ClockIcon, Icon } from "@/components/acida/icons";
-import trazoAve from "@/assets/trazo-ave.png";
+import alcancia from "@/assets/alcancia-centavos.svg";
 import logo from "@/assets/logo-acida.png";
 import yappyLogo from "@/assets/yappy-negro.png";
 import bmcLogo from "@/assets/buymeacoffee-negro.png";
@@ -22,11 +22,7 @@ export default function HomePage() {
         <div className="home__main">
           <div className="home__hero">
             <h1 className="home__title">¿Cuánto debes cobrar?</h1>
-            <img
-              src={trazoAve}
-              alt="Ilustración de línea: un trazo que se transforma en ave"
-              className="m-reveal home__art"
-            />
+            <img src={alcancia} alt="Ilustración de línea: una alcancía recibiendo centavos" className="home__art" />
             <hr className="ac-rule desk-hide" />
           </div>
 
